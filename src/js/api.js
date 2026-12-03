@@ -21,34 +21,34 @@ async function requestCityPositionAPI(city) {
 
 }
 
-// async function requestCityWeatherFromPosition(latitude, longitude) {
+async function requestCityWeatherFromPosition(latitude, longitude) {
 
-//     try {
+    try {
 
-//         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,pressure_msl,wind_speed_10m,precipitation,weather_code&daily=precipitation_probability_max&forecast_days=1&timezone=auto`);
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,pressure_msl,wind_speed_10m,precipitation,weather_code&daily=precipitation_probability_max&forecast_days=1&timezone=auto`);
 
-//         if (!response.ok)
-//             throw new Error(`HTTP error! Status: ${response.status}`);
+        if (!response.ok)
+            throw new Error(`HTTP error! Status: ${response.status}`);
 
-//         const data = await response.json();
-//         return data;
+        const data = await response.json();
+        return data;
 
-//     } catch (error) {
-//         console.log(error);
-//     }
+    } catch (error) {
+        console.log(error);
+    }
 
-// }
+}
 
-// export async function requestCityWeather(city) {
+export async function requestCityWeather(city) {
 
-//     const cityPosition = await requestCityPositionAPI(city);
-//     if (!cityPosition) return false;
+    const cityPosition = await requestCityPositionAPI(city);
+    if (!cityPosition) return false;
 
-//     const cityWeather = await requestCityWeatherFromPosition(cityPosition.latitude, cityPosition.longitude);
-//     if (!cityWeather) return false;
+    const cityWeather = await requestCityWeatherFromPosition(cityPosition.latitude, cityPosition.longitude);
+    if (!cityWeather) return false;
 
-//     return cityWeather.current;
+    return cityWeather.current;
 
-// }
+}
 
-// console.log(await requestCityWeather("safi"))
+console.log(await requestCityWeather("safi"))
