@@ -55,47 +55,47 @@ async function displayPlants(data) {
     container.innerHTML = html
 }
 
-// async function wheatherDisplay(city) {
-//     const data = await requestCityWeather(city)
-//     const wheatherContainer = document.getElementById('meteo-display')
+async function wheatherDisplay(city) {
+    const data = await requestCityWeather(city)
+    const wheatherContainer = document.getElementById('meteo-display')
 
-//     wheatherContainer.innerHTML = `<label class="text-[#96FD76] font-sans">Conditions</label>
-//                     <div class="flex p-4 flex-row gap-4 items-center bg-white rounded-2xl shadow">
-//                         <div class="flex flex-col gap-1 text-center">
-//                             <span class="text-3xl font-bold font-sans">${data.temperature_2m}°C</span>
-//                             <small class="font-sans">${data.temperature_2m >= 20 ? "Sunny" : "Cloudy"}</small>
-//                         </div>
-//                         <div class="flex flex-col gap-1 text-center">
-//                             <div class="flex flex-row gap-1">
-//                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-//                                     xmlns="http://www.w3.org/2000/svg">
-//                                     <g clip-path="url(#clip0_15_834)">
-//                                         <path
-//                                             d="M1.99999 5.33333H10C10.3956 5.33333 10.7822 5.21603 11.1111 4.99627C11.44 4.77651 11.6964 4.46415 11.8478 4.0987C11.9991 3.73324 12.0387 3.33111 11.9616 2.94315C11.8844 2.55519 11.6939 2.19882 11.4142 1.91912C11.1345 1.63941 10.7781 1.44893 10.3902 1.37176C10.0022 1.29459 9.60008 1.33419 9.23463 1.48557C8.86918 1.63695 8.55682 1.89329 8.33706 2.22219C8.11729 2.55109 8 2.93777 8 3.33333M1.33333 8H12.6667C13.0622 8 13.4489 8.11729 13.7778 8.33706C14.1067 8.55682 14.363 8.86918 14.5144 9.23463C14.6658 9.60008 14.7054 10.0022 14.6282 10.3902C14.5511 10.7781 14.3606 11.1345 14.0809 11.4142C13.8012 11.6939 13.4448 11.8844 13.0568 11.9616C12.6689 12.0387 12.2667 11.9991 11.9013 11.8478C11.5358 11.6964 11.2235 11.44 11.0037 11.1111C10.784 10.7822 10.6667 10.3956 10.6667 10M2.66666 10.6667H5.33333C5.72889 10.6667 6.11557 10.784 6.44447 11.0037C6.77337 11.2235 7.02971 11.5358 7.18109 11.9013C7.33246 12.2667 7.37207 12.6689 7.2949 13.0568C7.21773 13.4448 7.02725 13.8012 6.74754 14.0809C6.46784 14.3606 6.11147 14.5511 5.72351 14.6282C5.33555 14.7054 4.93341 14.6658 4.56796 14.5144C4.20251 14.363 3.89015 14.1067 3.67039 13.7778C3.45063 13.4489 3.33333 13.0622 3.33333 12.6667"
-//                                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
-//                                             stroke="#2563B8" />
-//                                     </g>
-//                                     <defs>
-//                                         <clipPath id="clip0_15_834">
-//                                             <rect width="16" height="16" fill="white" />
-//                                         </clipPath>
-//                                     </defs>
-//                                 </svg>
-//                                 <span class="font-sans">${data.wind_speed_10m} km/h</span>
-//                             </div>
-//                             <div class="flex flex-row gap-1">
-//                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-//                                     xmlns="http://www.w3.org/2000/svg">
-//                                     <path
-//                                         d="M7.99999 2C9.99999 4.66667 12.6667 7.33333 12.6667 10C12.6667 11.2377 12.175 12.4247 11.2998 13.2998C10.4247 14.175 9.23767 14.6667 7.99999 14.6667C6.76232 14.6667 5.57533 14.175 4.70016 13.2998C3.82499 12.4247 3.33333 11.2377 3.33333 10C3.33333 7.33333 5.99999 4.66667 7.99999 2Z"
-//                                         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
-//                                         stroke="#2563B8" />
-//                                 </svg>
-//                                 <span class="font-sans">${data.precipitation} mm rain</span>
-//                             </div>
-//                         </div>
-//                     </div>`
-// }
+    wheatherContainer.innerHTML = `<label class="text-[#96FD76] font-sans">Conditions</label>
+                    <div class="flex p-4 flex-row gap-4 items-center bg-white rounded-2xl shadow">
+                        <div class="flex flex-col gap-1 text-center">
+                            <span class="text-3xl font-bold font-sans">${data.temperature_2m}°C</span>
+                            <small class="font-sans">${data.temperature_2m >= 20 ? "Sunny" : "Cloudy"}</small>
+                        </div>
+                        <div class="flex flex-col gap-1 text-center">
+                            <div class="flex flex-row gap-1">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_15_834)">
+                                        <path
+                                            d="M1.99999 5.33333H10C10.3956 5.33333 10.7822 5.21603 11.1111 4.99627C11.44 4.77651 11.6964 4.46415 11.8478 4.0987C11.9991 3.73324 12.0387 3.33111 11.9616 2.94315C11.8844 2.55519 11.6939 2.19882 11.4142 1.91912C11.1345 1.63941 10.7781 1.44893 10.3902 1.37176C10.0022 1.29459 9.60008 1.33419 9.23463 1.48557C8.86918 1.63695 8.55682 1.89329 8.33706 2.22219C8.11729 2.55109 8 2.93777 8 3.33333M1.33333 8H12.6667C13.0622 8 13.4489 8.11729 13.7778 8.33706C14.1067 8.55682 14.363 8.86918 14.5144 9.23463C14.6658 9.60008 14.7054 10.0022 14.6282 10.3902C14.5511 10.7781 14.3606 11.1345 14.0809 11.4142C13.8012 11.6939 13.4448 11.8844 13.0568 11.9616C12.6689 12.0387 12.2667 11.9991 11.9013 11.8478C11.5358 11.6964 11.2235 11.44 11.0037 11.1111C10.784 10.7822 10.6667 10.3956 10.6667 10M2.66666 10.6667H5.33333C5.72889 10.6667 6.11557 10.784 6.44447 11.0037C6.77337 11.2235 7.02971 11.5358 7.18109 11.9013C7.33246 12.2667 7.37207 12.6689 7.2949 13.0568C7.21773 13.4448 7.02725 13.8012 6.74754 14.0809C6.46784 14.3606 6.11147 14.5511 5.72351 14.6282C5.33555 14.7054 4.93341 14.6658 4.56796 14.5144C4.20251 14.363 3.89015 14.1067 3.67039 13.7778C3.45063 13.4489 3.33333 13.0622 3.33333 12.6667"
+                                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke="#2563B8" />
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_15_834">
+                                            <rect width="16" height="16" fill="white" />
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                                <span class="font-sans">${data.wind_speed_10m} km/h</span>
+                            </div>
+                            <div class="flex flex-row gap-1">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M7.99999 2C9.99999 4.66667 12.6667 7.33333 12.6667 10C12.6667 11.2377 12.175 12.4247 11.2998 13.2998C10.4247 14.175 9.23767 14.6667 7.99999 14.6667C6.76232 14.6667 5.57533 14.175 4.70016 13.2998C3.82499 12.4247 3.33333 11.2377 3.33333 10C3.33333 7.33333 5.99999 4.66667 7.99999 2Z"
+                                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke="#2563B8" />
+                                </svg>
+                                <span class="font-sans">${data.precipitation} mm rain</span>
+                            </div>
+                        </div>
+                    </div>`
+}
 
 // function getCategories(data) {
 //     const categories = []
