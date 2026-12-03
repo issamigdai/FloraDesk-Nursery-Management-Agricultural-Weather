@@ -111,45 +111,45 @@ function getCategories(data) {
     document.getElementById('category').innerHTML = html
 }
 
-// function updateDisplay() {
-//     const searchText = document.getElementById('search').value.trim().toLowerCase()
-//     const categoryValue = document.getElementById('category').value
-//     const sortValue = document.getElementById('sort').value
+function updateDisplay() {
+    const searchText = document.getElementById('search').value.trim().toLowerCase()
+    const categoryValue = document.getElementById('category').value
+    const sortValue = document.getElementById('sort').value
 
-//     let result = [...allPlants]
-//     result = result.filter(plant => plant.name.toLowerCase().includes(searchText))
-//     if (categoryValue !== 'all') {
-//         result = result.filter(plant => plant.category === categoryValue)
-//     }
-//     if (sortValue === 'name-asc') {
-//         result.sort((a, b) => {
-//             const nameA = a.name.toLowerCase();
-//             const nameB = b.name.toLowerCase();
-//             return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
-//         });
-//     } else if (sortValue === 'name-desc') {
-//         result.sort((a, b) => {
-//             const nameA = a.name.toLowerCase();
-//             const nameB = b.name.toLowerCase();
-//             return nameA > nameB ? -1 : nameA < nameB ? 1 : 0;
-//         });
-//     } else if (sortValue === 'price-asc') {
-//         result.sort((a, b) => a.price - b.price)
-//     } else if (sortValue === 'price-desc') {
-//         result.sort((a, b) => b.price - a.price)
-//     }
+    let result = [...allPlants]
+    result = result.filter(plant => plant.name.toLowerCase().includes(searchText))
+    if (categoryValue !== 'all') {
+        result = result.filter(plant => plant.category === categoryValue)
+    }
+    if (sortValue === 'name-asc') {
+        result.sort((a, b) => {
+            const nameA = a.name.toLowerCase();
+            const nameB = b.name.toLowerCase();
+            return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
+        });
+    } else if (sortValue === 'name-desc') {
+        result.sort((a, b) => {
+            const nameA = a.name.toLowerCase();
+            const nameB = b.name.toLowerCase();
+            return nameA > nameB ? -1 : nameA < nameB ? 1 : 0;
+        });
+    } else if (sortValue === 'price-asc') {
+        result.sort((a, b) => a.price - b.price)
+    } else if (sortValue === 'price-desc') {
+        result.sort((a, b) => b.price - a.price)
+    }
 
-//     displayPlants(result)
-// }
+    displayPlants(result)
+}
 
-// document.getElementById('search').addEventListener('input', updateDisplay)
-// document.getElementById('category').addEventListener('change', updateDisplay)
-// document.getElementById('sort').addEventListener('change', updateDisplay)
-// document.getElementById('chooseCity').addEventListener('change', () => {
-//     let city = document.getElementById('chooseCity').value.toLowerCase()
-//     wheatherDisplay(city)
-// })
-// wheatherDisplay('casablanca');
+document.getElementById('search').addEventListener('input', updateDisplay)
+document.getElementById('category').addEventListener('change', updateDisplay)
+document.getElementById('sort').addEventListener('change', updateDisplay)
+document.getElementById('chooseCity').addEventListener('change', () => {
+    let city = document.getElementById('chooseCity').value.toLowerCase()
+    wheatherDisplay(city)
+})
+wheatherDisplay('casablanca');
 
 
 // async function renderData() {
