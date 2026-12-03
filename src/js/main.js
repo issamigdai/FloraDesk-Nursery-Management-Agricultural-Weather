@@ -97,19 +97,19 @@ async function wheatherDisplay(city) {
                     </div>`
 }
 
-// function getCategories(data) {
-//     const categories = []
-//     data.forEach(plant => {
-//         if (!categories.includes(plant.category)) {
-//             categories.push(plant.category)
-//         }
-//     })
-//     let html = '<option value="all">All categories</option>'
-//     categories.forEach(category => {
-//         html += `<option value="${category}">${category}</option>`
-//     })
-//     document.getElementById('category').innerHTML = html
-// }
+function getCategories(data) {
+    const categories = []
+    data.forEach(plant => {
+        if (!categories.includes(plant.category)) {
+            categories.push(plant.category)
+        }
+    })
+    let html = '<option value="all">All categories</option>'
+    categories.forEach(category => {
+        html += `<option value="${category}">${category}</option>`
+    })
+    document.getElementById('category').innerHTML = html
+}
 
 // function updateDisplay() {
 //     const searchText = document.getElementById('search').value.trim().toLowerCase()
