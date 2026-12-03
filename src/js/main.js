@@ -179,32 +179,32 @@ renderData()
 
 // createObject()
 
-// async function displayStats() {
-//     const references = document.getElementById('References');
-//     const quantity = document.getElementById('quantity');
-//     const value = document.getElementById('value');
-//     const needsRestock = document.getElementById('needs-restocking')
-//     const totalProducts = document.getElementById('TotalProducts')
+async function displayStats() {
+    const references = document.getElementById('References');
+    const quantity = document.getElementById('quantity');
+    const value = document.getElementById('value');
+    const needsRestock = document.getElementById('needs-restocking')
+    const totalProducts = document.getElementById('TotalProducts')
 
-//     const data = await getData();
+    const data = await getData();
 
-//     let totalQuantity = 0;
-//     let totalValue = 0;
-//     let Restock = 0;
+    let totalQuantity = 0;
+    let totalValue = 0;
+    let Restock = 0;
 
-//     data.forEach(plant => {
-//         totalQuantity += Number(plant.quantity);
-//         totalValue += Number(plant.quantity) * Number(plant.price);
-//         if (plant.quantity <= 5) {
-//             Restock++
-//         }
-//     });
+    data.forEach(plant => {
+        totalQuantity += Number(plant.quantity);
+        totalValue += Number(plant.quantity) * Number(plant.price);
+        if (plant.quantity <= 5) {
+            Restock++
+        }
+    });
 
-//     quantity.textContent = totalQuantity;
-//     value.textContent = `${totalValue} MAD`;
-//     references.textContent = data.length
-//     totalProducts.textContent = data.length
-//     needsRestock.textContent = `${Restock} varieties need restocking`
-// }
+    quantity.textContent = totalQuantity;
+    value.textContent = `${totalValue} MAD`;
+    references.textContent = data.length
+    totalProducts.textContent = data.length
+    needsRestock.textContent = `${Restock} varieties need restocking`
+}
 
-// displayStats();
+displayStats();
