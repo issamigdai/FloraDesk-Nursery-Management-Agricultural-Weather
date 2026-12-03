@@ -152,13 +152,13 @@ document.getElementById('chooseCity').addEventListener('change', () => {
 wheatherDisplay('casablanca');
 
 
-// async function renderData() {
-//     const allPlants = await getData();
-//     displayPlants(allPlants)
-//     getCategories(allPlants)
-// }
+async function renderData() {
+    const allPlants = await getData();
+    displayPlants(allPlants)
+    getCategories(allPlants)
+}
 
-// renderData()
+renderData()
 
 // function createObject() {
 //     const form = document.getElementById('form')
