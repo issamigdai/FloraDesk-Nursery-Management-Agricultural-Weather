@@ -8,7 +8,7 @@ export async function getData() {
 async function requestCityPositionAPI(city) {
 
     try {
-        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr`);
 
         if (!response.ok)
             throw new Error(`HTTP error! Status: ${response.status}`);
