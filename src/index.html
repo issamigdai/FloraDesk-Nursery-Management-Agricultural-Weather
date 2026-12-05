@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./output.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script type="module" src="./js/main.js" defer></script>
+    <script type="module" src="./js/api.js" defer></script>
+</head>
+
+<body>
+    <nav
+        class="sticky top-0 z-50 flex px-2 md:px-4 py-2 md:py-4 justify-between items-center border-b border-[#DFE6DC] bg-white">
+        <img src="assets/Logo botanique FloraDesk élégant.png" alt="logo" class="h-11">
+        <button class="flex flex-row gap-2 px-3 py-2 rounded-md shadow bg-[#2F7D4F] items-center cursor-pointer"
+            id="AddNav">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 3.75V14.25M3.75 9H14.25" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    stroke="white" />
+            </svg>
+            <span class="text-white font-sans">Add plant</span>
+        </button>
+    </nav>
+    <main class="flex flex-col gap-8 bg-[#F7F4EB] px-2 md:px-4 lg:px-12 py-4 md:py-8">
+        <section class="flex flex-col gap-2">
+            <span class="text-[#2F7D4F]">YOUR GROWING BUSINESS</span>
+            <h1 class="text-3xl font-bold font-sans">Your nursery, at a glance.</h1>
+            <small class="text-[#617166] font-sans">Keep your plants thriving and your stock in check.</small>
+        </section>
+        <section class="flex flex-col sm:flex-row gap-4 w-full">
+            <div class="flex flex-1 flex-col gap-1 p-4 rounded-2xl shadow-lg bg-white">
+                <small class="text-[#617166] font-sans">References</small>
+                <span class="text-3xl font-bold font-sans" id="References"></span>
+                <small class="text-[#617166] font-sans">Unique plant varieties</small>
+            </div>
+            <div class="flex flex-1 flex-col gap-1 p-4 rounded-2xl shadow-lg bg-white">
+                <small class="text-[#617166] font-sans">Total quantity</small>
+                <span class="text-3xl font-bold font-sans" id="quantity"></span>
+                <small class="text-[#617166] font-sans">Plants ready to grow</small>
+            </div>
+            <div class="flex flex-1 flex-col gap-1 p-4 rounded-2xl shadow-lg bg-white">
+                <small class="text-[#617166] font-sans">Inventory value</small>
+                <span class="text-3xl font-bold font-sans" id="value"></span>
+                <small class="text-[#617166] font-sans">Total stock at unit price</small>
+            </div>
+        </section>
+        <section class="p-2 md:p-4 flex flex-col lg:flex-row gap-6 bg-[#2F7D4F] rounded-2xl shadow-xl">
+            <div class="flex flex-1 flex-col gap-4">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[#96FD76] font-sans">CITY · TODAY’S WEATHER</label>
+                    <select name="city" id="chooseCity" class="px-2 py-1 bg-white border border-[#CEDCEA] rounded-md">
+                        <option value="Safi">Safi</option>
+                        <option value="Marrakesh">Marrakesh</option>
+                        <option value="Casablanca" selected>Casablanca</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Tangier">Tangier</option>
+                        <option value="Paris">Paris</option>
+                        <option value="London">London</option>
+                        <option value="Barcelona">Barcelona</option>
+                        <option value="Berlin">Berlin</option>
+                        <option value="Rio de Janeiro">Rio de Janeiro</option>
+                        <option value="Tokyo">Tokyo</option>
+                        <option value="Seoul">Seoul</option>
+                        <option value="Shanghai">Shanghai</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2" id="meteo-display">
+
+                </div>
+            </div>
+            <div class="flex flex-1 flex-col gap-2 bg-white rounded-2xl shadow-2xl">
+                <img src="assets/Plant photograph.png" alt="plant" class="flex flex-1 rounded-2xl lg:rounded-l-2xl">
+                <div class="flex flex-1 flex-col gap-1 p-4">
+                    <span class="text-[#2F7D4F] font-sans font-bold text-2xl">A little care goes a long way</span>
+                    <small class="text-black font-sans text-md">Warm day ahead. Water outdoor plants early and check
+                        soil
+                        before
+                        watering indoors.</small>
+                </div>
+            </div>
+        </section>
+        <section class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
+                <div class="flex flex-row gap-2 items-center">
+                    <span class="font-bold font-sans text-xl">Your plants</span>
+                    <span
+                        class="flex items-center justify-center px-2 py-1 rounded-md bg-[#EDF3E9] shadow text-[#2F7D4F] text-sm"
+                        id="TotalProducts">
+                    </span>
+                </div>
+                <div class="flex flex-row items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8.00002 6.00001V8.66668M8.00002 11.3333H8.00669M6.86669 2.60001L1.53335 11.9333C1.40001 12.1358 1.32437 12.3707 1.31457 12.6129C1.30477 12.8551 1.36117 13.0954 1.47773 13.3079C1.59428 13.5205 1.76657 13.6972 1.97606 13.8192C2.18555 13.9411 2.42432 14.0036 2.66669 14H13.3334C13.5757 14.0036 13.8145 13.9411 14.024 13.8192C14.2335 13.6972 14.4058 13.5205 14.5223 13.3079C14.6389 13.0954 14.6953 12.8551 14.6855 12.6129C14.6757 12.3707 14.6 12.1358 14.4667 11.9333L9.13335 2.60001C9.01378 2.40706 8.84692 2.24784 8.64859 2.13742C8.45026 2.02701 8.22702 1.96906 8.00002 1.96906C7.77303 1.96906 7.54979 2.02701 7.35146 2.13742C7.15312 2.24784 6.98627 2.40706 6.86669 2.60001Z"
+                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#9B630A" />
+                    </svg>
+                    <span class="text-[#9B630A] font-sans" id="needs-restocking"></span>
+                </div>
+            </div>
+            <article class="flex flex-col md:flex-row gap-2 md:gap-4 items-center">
+                <div class="flex flex-1 flex-col gap-1 w-full">
+                    <label for="search" class="text-[#617166] font-sans">Search plants</label>
+                    <input type="search" id="search" name="search" placeholder="Search by plant name…"
+                        class="rounded-md border border-gray-200 px-4 py-2 bg-white text-[#617166]">
+                </div>
+                <div class="flex flex-1 flex-col sm:flex-row w-full gap-4">
+                    <div class="flex flex-1 flex-col gap-1">
+                        <label for="category" class="text-[#617166] font-sans">Category</label>
+                        <select name="category" id="category"
+                            class="rounded-md border border-gray-200 px-4 py-2 bg-white text-[#617166]">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <label for="sort" class="text-[#617166] font-sans">Sort by</label>
+                        <select name="sort" id="sort"
+                            class="rounded-md border border-gray-200 px-4 py-2 bg-white text-[#617166]">
+                            <option value="name-asc" selected>Nom : A–Z</option>
+                            <option value="name-desc">Nom : Z–A</option>
+                            <option value="price-asc">Prix : Croissant</option>
+                            <option value="price-desc">Prix : Décroissant</option>
+                        </select>
+                    </div>
+                </div>
+            </article>
+            <div id="container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            </div>
+        </section>
+        <div class="fixed hidden inset-0 z-50 justify-center items-center p-4 bg-black/50" id="form">
+            <form
+                class="flex flex-col w-full max-w-md gap-4 p-6 bg-white border border-[#D5E0D5] rounded-2xl max-h-[90vh] overflow-y-auto">
+                <h2 class="text-xl font-bold text-[#2F6B3F] pb-2">Ajouter une plante</h2>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="name" placeholder="Nom commun"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorNom" class="text-red-500"></p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="scientificName" placeholder="Nom scientifique"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorScientific" class="text-red-500"></p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="category" placeholder="Catégorie"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorCategory" class="text-red-500"></p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="exposition" placeholder="Exposition"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorExposition" class="text-red-500"></p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="prix" placeholder="Prix unitaire"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorPrix" class="text-red-500"></p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="quantity" placeholder="Quantité en stock"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorQuantity" class="text-red-500"></p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <input type="text" id="image" placeholder="URL image (optionnelle)"
+                        class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+                    <p id="errorImage" class="text-red-500"></p>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="btn-annuler" class="px-4 py-2 rounded-lg bg-gray-200 font-semibold">Annuler</button>
+                    <button id="btn-ajoute"
+                        class="px-4 py-2 rounded-lg bg-[#2F6B3F] font-semibold text-white">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+
+</html>
